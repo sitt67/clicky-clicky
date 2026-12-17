@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Score Keeper</title>
+  <style>
+    body {
+      background-color: lavender;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    h1 {
+      color: purple;
+      font-size: 40px;
+    }
+    .card {
+      background-color: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 400px;
+      box-shadow: 0 4px 8px gray;
+    }
+    #score {
+      font-size: 50;
+    }
+    button {
+      font-size: 20px;
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Score Keeper</h1>
+  <div class="card">
+    <p>Score: <span id="score">0</span></p>
+    <p id="message">Ready to play!</p>
+    <button onclick="addPoint()">+1 point</button>
+    <button onclick="resetScore()">Reset</button>
+  </div>
+
+  <script>
+    var score = 0;
+    function addPoint() {
+      score = score + 1;
+      document.getElementById('score').innerHTML = score;
+      if (score >= 10000) {
+        document.getElementById('message').innerHTML = 'You win!';
+      } else if (score >= 5000) {
+        document.getElementById('message').innerHTML = 'Halfway there!';
+      } else {
+        document.getElementById('message').innerHTML = 'Keep going!';
+      }
+    }
+    function resetScore() {
+    score = 0;
+      document.getElementById('score').innerHTML = score;
+      document.getElementById('message').innerHTML = 'Ready to play!';
+    }
+  </script>
+</body>
+</html>
